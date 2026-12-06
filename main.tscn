@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://c06sryhglg6yc"]
+
+[ext_resource type="Script" uid="uid://h3vetkkw34lk" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://cyy6sk08r6qw5" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bdip6ejir7rlr" path="res://lorong.tscn" id="2_0xm2m"]
+[ext_resource type="AudioStream" uid="uid://bwbmbyw2cy0yd" path="res://hum.ogg" id="4_1bvp3"]
+
+[sub_resource type="Environment" id="Environment_8f85w"]
+background_mode = 1
+ambient_light_source = 2
+ambient_light_color = Color(0.101960786, 0.11372549, 0.14117648, 1)
+ambient_light_energy = 0.3
+glow_enabled = true
+glow_intensity = 1.2
+glow_bloom = 0.3
+fog_enabled = true
+fog_light_color = Color(0, 0, 0, 1)
+fog_density = 0.04
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8f85w"]
+size = Vector3(4, 3.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8d8pf"]
+size = Vector3(4, 3.5, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8f85w"]
+shading_mode = 0
+albedo_color = Color(2.1168277, 2.1168277, 2.1168277, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xnr1l"]
+size = Vector3(4, 3.5, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8f85w"]
+font_size = 32
+font_color = Color(0.06666667, 0.06666667, 0.06666667, 1)
+
+[node name="Main" type="Node3D" unique_id=1459179487]
+script = ExtResource("1_h2yge")
+
+[node name="Player" parent="." unique_id=1223201817 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1.5)
+
+[node name="Lorong_Tengah" parent="." unique_id=1778777888 instance=ExtResource("2_0xm2m")]
+
+[node name="Lorong_Depan" parent="." unique_id=1651519363 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -16)
+
+[node name="Lorong_Belakang" parent="." unique_id=1248234129 instance=ExtResource("2_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 16)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1507123001]
+environment = SubResource("Environment_8f85w")
+
+[node name="TriggerMaju" type="Area3D" parent="." unique_id=1968775031]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.75, -15)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TriggerMaju" unique_id=1001332002]
+shape = SubResource("BoxShape3D_8f85w")
+
+[node name="TriggerMundur" type="Area3D" parent="." unique_id=60282693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 3)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TriggerMundur" unique_id=1591900784]
+shape = SubResource("BoxShape3D_8d8pf")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=497332215]
+stream = ExtResource("4_1bvp3")
+volume_db = -12.0
+autoplay = true
+
+[node name="ExitDepan" type="Node3D" parent="." unique_id=1782027544]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.75, -16.05)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="ExitDepan" unique_id=133324987]
+use_collision = true
+size = Vector3(5, 4.5, 0.2)
+material = SubResource("StandardMaterial3D_8f85w")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="ExitDepan" unique_id=1096175764]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.2)
+light_energy = 8.0
+omni_range = 14.0
+
+[node name="TriggerKeluarDepan" type="Area3D" parent="ExitDepan" unique_id=1073686332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExitDepan/TriggerKeluarDepan" unique_id=720399172]
+shape = SubResource("BoxShape3D_xnr1l")
+
+[node name="ExitBelakang" type="Node3D" parent="." unique_id=486126035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, 0.05)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="ExitBelakang" unique_id=1051952072]
+use_collision = true
+size = Vector3(5, 4.5, 0.2)
+material = SubResource("StandardMaterial3D_8f85w")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="ExitBelakang" unique_id=1029040677]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.2)
+light_energy = 8.0
+omni_range = 14.0
+
+[node name="TriggerKeluarBelakang" type="Area3D" parent="ExitBelakang" unique_id=1866415972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.6)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExitBelakang/TriggerKeluarBelakang" unique_id=419853578]
+shape = SubResource("BoxShape3D_xnr1l")
+
+[node name="LayarTamat" type="CanvasLayer" parent="." unique_id=1891479190]
+
+[node name="ColorRect" type="ColorRect" parent="LayarTamat" unique_id=285463563]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="LayarTamat/ColorRect" unique_id=2040891507]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -11.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "ANDA BERHASIL KELUAR DARI LOOP
+(Tekan R untuk mengulang)"
+label_settings = SubResource("LabelSettings_8f85w")
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="TriggerMaju" to="." method="_on_trigger_maju_body_entered"]
+[connection signal="body_entered" from="TriggerMundur" to="." method="_on_trigger_mundur_body_entered"]
+[connection signal="body_entered" from="ExitDepan/TriggerKeluarDepan" to="." method="_on_trigger_keluar_body_entered"]
+[connection signal="body_entered" from="ExitBelakang/TriggerKeluarBelakang" to="." method="_on_trigger_keluar_body_entered"]

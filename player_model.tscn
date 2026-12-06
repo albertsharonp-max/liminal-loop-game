@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://d0dpr5uqjspru"]
+
+[ext_resource type="PackedScene" uid="uid://cw5wngbrq0xl3" path="res://characters/player/player.glb" id="1_qge56"]
+[ext_resource type="Script" uid="uid://d1tole5h54ep6" path="res://characters/player/player_ps1.gd" id="2_yqb6h"]
+[ext_resource type="Shader" uid="uid://bp3qgbtqak78a" path="res://characters/player/ps1.gdshader" id="3_rf0w2"]
+
+[node name="player" unique_id=1461988094 instance=ExtResource("1_qge56")]
+script = ExtResource("2_yqb6h")
+ps1_shader = ExtResource("3_rf0w2")
+face_forward_fix = true
+
+[node name="Head" parent="Player/Hips/Spine" parent_id_path=PackedInt32Array(961205101) index="0" unique_id=1531942283]
+cast_shadow = 3

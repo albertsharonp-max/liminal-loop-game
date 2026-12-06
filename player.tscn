@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://cyy6sk08r6qw5"]
+
+[ext_resource type="Script" uid="uid://bak5jaivajb4n" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="AudioStream" uid="uid://ca3q58ruvhpbf" path="res://step.ogg" id="2_onrkg"]
+[ext_resource type="PackedScene" uid="uid://d0dpr5uqjspru" path="res://player_model.tscn" id="3_i3pqv"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8f85w"]
+radius = 0.3
+height = 1.85
+
+[sub_resource type="LabelSettings" id="LabelSettings_ar_hud"]
+font_size = 20
+font_color = Color(0.55, 0.95, 1, 1)
+outline_size = 4
+outline_color = Color(0, 0.12, 0.18, 0.85)
+
+[node name="Player" type="CharacterBody3D" unique_id=1223201817]
+script = ExtResource("1_4flbx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=367155509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.925, 0)
+shape = SubResource("CapsuleShape3D_8f85w")
+
+[node name="Head" type="Node3D" parent="." unique_id=749981836]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -0.17)
+
+[node name="XROrigin3D" type="XROrigin3D" parent="Head" unique_id=901122334]
+
+[node name="XRCamera3D" type="XRCamera3D" parent="Head/XROrigin3D" unique_id=746648551]
+cull_mask = 1048573
+current = true
+
+[node name="AR_HUD_3D" type="Label3D" parent="Head/XROrigin3D/XRCamera3D" unique_id=901122338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, -0.75)
+visible = false
+layers = 2
+no_depth_test = true
+modulate = Color(0.45, 0.95, 1, 0.95)
+text = "[ AR VISOR: AKTIF - TIDAK TERDETEKSI ANOMALI ]"
+font_size = 16
+
+[node name="StepSound" type="AudioStreamPlayer3D" parent="." unique_id=1803805111]
+stream = ExtResource("2_onrkg")
+volume_db = -6.0
+
+[node name="AR_HUD" type="CanvasLayer" parent="." unique_id=901122335]
+visible = false
+
+[node name="ColorRect" type="ColorRect" parent="AR_HUD" unique_id=901122336]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0.72, 1, 0.14)
+
+[node name="Label" type="Label" parent="AR_HUD" unique_id=901122337]
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 580.0
+offset_bottom = 52.0
+text = "[ AR VISOR: AKTIF - TIDAK TERDETEKSI ANOMALI ]"
+label_settings = SubResource("LabelSettings_ar_hud")
+
+[node name="PlayerModel" parent="." unique_id=1461988094 instance=ExtResource("3_i3pqv")]

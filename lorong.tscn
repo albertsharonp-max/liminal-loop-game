@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://bdip6ejir7rlr"]
+
+[ext_resource type="Script" uid="uid://8pyi70ksw1p7" path="res://lorong.gd" id="1_8gigx"]
+[ext_resource type="AudioStream" uid="uid://cwtlmafqv0035" path="res://anomal.ogg" id="2_nkxfs"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8f85w"]
+albedo_color = Color(0.47843137, 0.4627451, 0.42352942, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8d8pf"]
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xnr1l"]
+albedo_color = Color(0.47843137, 0.4627451, 0.42352942, 1)
+roughness = 0.85
+
+[node name="Lorong" type="Node3D" unique_id=1778777888]
+script = ExtResource("1_8gigx")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=398497115]
+use_collision = true
+
+[node name="OuterBlock" type="CSGBox3D" parent="CSGCombiner3D" unique_id=563681704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.75, -8)
+size = Vector3(16, 4.5, 16)
+material = SubResource("StandardMaterial3D_8f85w")
+
+[node name="Hole1" type="CSGBox3D" parent="CSGCombiner3D" unique_id=458102842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.75, -4.5)
+operation = 2
+size = Vector3(4, 3.5, 11)
+
+[node name="Hole2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1586110937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.75, -8)
+operation = 2
+size = Vector3(14, 3.5, 4)
+
+[node name="Hole3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=346625620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.75, -11.5)
+operation = 2
+size = Vector3(4, 3.5, 11)
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1250305006]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, -4)
+light_color = Color(0.84705883, 0.9529412, 0.8980392, 1)
+light_energy = 1.2
+shadow_enabled = true
+omni_range = 8.0
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="." unique_id=824974174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.2, -8)
+light_color = Color(0.84705883, 0.9529412, 0.8980392, 1)
+light_energy = 1.2
+shadow_enabled = true
+omni_range = 8.0
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="." unique_id=724458770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 3.2, -12)
+light_color = Color(0.84705883, 0.9529412, 0.8980392, 1)
+light_energy = 1.2
+shadow_enabled = true
+omni_range = 8.0
+
+[node name="LabelLantai" type="Label3D" parent="." unique_id=1064457354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, -9.95)
+text = "LANTAI 0"
+font_size = 96
+
+[node name="AnomaliContainer" type="Node3D" parent="." unique_id=1234941994]
+
+[node name="Anomali1" type="Node3D" parent="AnomaliContainer" unique_id=1430345085]
+
+[node name="LampuMerah" type="OmniLight3D" parent="AnomaliContainer/Anomali1" unique_id=517743743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 3.1, -8)
+light_color = Color(1, 0, 0, 1)
+light_energy = 3.5
+omni_range = 10.0
+
+[node name="Anomali2" type="Node3D" parent="AnomaliContainer" unique_id=152970266]
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="AnomaliContainer/Anomali2" unique_id=291746259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.3, 0.9, -6.4)
+radius = 0.35
+height = 1.8
+material = SubResource("StandardMaterial3D_8d8pf")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="AnomaliContainer/Anomali2" unique_id=1577953437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.98, 1.55, -6.5)
+radius = 0.03
+
+[node name="CSGSphere3D2" type="CSGSphere3D" parent="AnomaliContainer/Anomali2" unique_id=513519217]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.98, 1.55, -6.3)
+radius = 0.03
+
+[node name="Anomali3" type="Node3D" parent="AnomaliContainer" unique_id=787168099]
+
+[node name="Label3D" type="Label3D" parent="AnomaliContainer/Anomali3" unique_id=401192717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.7, -6.05)
+layers = 2
+modulate = Color(0.72156864, 0, 0, 1)
+text = "PUTAR BALIK SEKARANG"
+font_size = 72
+
+[node name="Anomali4" type="Node3D" parent="AnomaliContainer" unique_id=1600820368]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="AnomaliContainer/Anomali4" unique_id=1663024224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.75, -9.1)
+use_collision = true
+size = Vector3(6, 3.5, 1.8)
+material = SubResource("StandardMaterial3D_xnr1l")
+
+[node name="Anomali5" type="Node3D" parent="AnomaliContainer" unique_id=788145881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.8, -8)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="AnomaliContainer/Anomali5" unique_id=116727202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.2, -0.5)
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="AnomaliContainer/Anomali5" unique_id=1804679780]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0.6)
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="AnomaliContainer/Anomali5" unique_id=1835144634]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0.4, -0.3)
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="SuaraAnomali" type="AudioStreamPlayer3D" parent="." unique_id=1144011694]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 1.5, -8)
+stream = ExtResource("2_nkxfs")
+autoplay = true
+max_distance = 12.0
